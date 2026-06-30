@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QUPOTEX AI Signal Generator Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <h1>QUPOTEX AI SIGNAL GENERATOR PRO</h1>
+          <p>Manual real-market signal assistant for Quotex/Qupotex style expiry trades</p>
+        </div>
+      </div>
+      <div class="top-badges">
+        <span class="badge cyan">Real Data Ready</span>
+        <span class="badge green">Risk Guard Active</span>
+        <span class="badge amber">Manual Trading Only</span>
+        <span class="badge red">No Auto-Click</span>
+        <span class="badge cyan">Free API Safe Mode</span>
+      </div>
+    </header>
+
+    <div class="alarm-banner" id="alarmBanner">
+      <strong id="alarmTitle">BEST SIGNAL ALARM</strong>
+      <span id="alarmMessage">Waiting for a fresh best signal.</span>
+    </div>
+
+    <section class="quick-stats" id="summaryStats"></section>
+
+    <main class="layout">
+      <section class="left-col">
+        <section class="signal-card glass wait" id="mainSignalCard">
+          <div class="signal-top">
+            <div>
+              <div class="eyebrow">MAIN BEST SIGNAL</div>
+              <h2 id="mainPair">Waiting for scan</h2>
+              <div class="subline" id="mainSubline">Start session, set data source, then scan all pairs.</div>
+            </div>
+            <div class="price-box">
+              <span>Latest price</span>
+              <strong id="mainPrice">—</strong>
+            </div>
+          </div>
+
+          <div class="signal-body">
+            <div class="signal-word wait" id="mainDirection">WAIT</div>
+            <div class="score-ring" id="scoreRing" style="--score:0%">
+              <div class="score-inner">
+                <strong id="mainConfidence">0%</strong>
+                <span>confidence</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="main-action wait" id="mainAction">NO ACTIVE SIGNAL YET</div>
+
+          <div class="metric-grid">
+            <div class="metric"><span>Expiry</span><strong id="mainExpiry">—</strong></div>
+            <div class="metric"><span>Timing</span><strong id="mainTiming">—</strong></div>
+            <div class="metric"><span>Entry Window</span><strong id="mainEntry">—</strong></div>
+            <div class="metric"><span>Candle Age</span><strong id="mainCandleAge">—</strong></div>
+            <div class="metric"><span>Market Type</span><strong id="mainMarketType">—</strong></div>
+            <div class="metric"><span>Status</span><strong id="mainStatus">WAITING</strong></div>
+          </div>
+
+          <div class="reason-box">
+            <div class="reason-title">Signal Reason</div>
+            <p id="mainExplain">No signal generated yet.</p>
+            <div class="chips" id="mainChips"></div>
+          </div>
+
+          <div class="main-buttons">
+            <button class="btn green" id="useBestBtn">Use Best Signal</button>
+            <button class="btn" id="generateSingleBtn">Generate Selected Pair</button>
+            <button class="btn gray" id="clearCurrentBtn">Clear Current</button>
+          </div>
+        </section>
+
+        <section class="scanner-panel glass">
+          <div class="panel-head sticky-controls">
+            <div>
+              <h3>Active Signals Board</h3>
+              <p>Compact one-screen board: only valid UP/DOWN signals are visible; WAIT/no-signal pairs stay hidden.</p>
+            </div>
+            <div class="scanner-actions">
+              <button class="btn" id="scanAllBtn">Scan All Pairs Now</button>
+              <button class="btn cyan" id="autoScanBtn">Auto Scan OFF</button>
+              <button class="btn amber" id="pauseScannerBtn">Pause Scanner</button>
+              <button class="btn gray" id="clearSignalsBtn">Clear Signals</button>
+            </div>
+          </div>
+
+          <div class="scan-status-grid">
+            <div class="scan-stat"><span>Visible signals</span><strong id="visibleCount">0</strong></div>
+            <div class="scan-stat"><span>Hidden no-signal pairs</span><strong id="hiddenCount">0</strong></div>
+            <div class="scan-stat"><span>Skipped/API failed</span><strong id="apiErrorCount">0</strong></div>
+            <div class="scan-stat"><span>Last scan</span><strong id="lastScanTime">Never</strong></div>
+            <div class="scan-stat"><span>Next scan</span><strong id="nextScanCountdown">—</strong></div>
+            <div class="scan-stat"><span>Progress</span><strong id="scanProgressText">Idle</strong></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="scanProgressFill"></div></div>
+
+          <div class="alarm-controls">
+            <div>
+              <strong>Best Signal Alarm</strong>
+              <span id="alarmStatus">ON · alerts on fresh best UP/DOWN signal</span>
+            </div>
+            <div class="alarm-actions">
+              <button class="btn green" id="bestAlarmBtn">Alarm ON</button>
+              <label class="inline-label">Alarm Min
+                <select id="alarmThresholdSelect">
+                  <option value="60">60%</option>
+                  <option value="65">65%</option>
+                  <option value="70" selected>70%</option>
+                  <option value="75">75%</option>
+                  <option value="80">80%</option>
+                </select>
+              </label>
+              <button class="btn" id="testAlarmBtn">Test Alarm</button>
+            </div>
+          </div>
+
+          <div class="active-board" id="activeBoard">
+            <div class="empty-board">No active UP/DOWN signals yet. Press “Scan All Pairs Now”.</div>
+          </div>
+        </section>
+
+        <section class="chart-panel glass">
+          <div class="panel-head">
+            <div><h3>Mini Candle View</h3><p id="chartLabel">Latest candles from selected/best signal</p></div>
+            <span class="badge cyan" id="chartBadge">1m candles</span>
+          </div>
+          <div class="chart" id="miniChart">
+            <div class="line top">Resistance</div>
+            <div class="line mid">Signal line</div>
+            <div class="line bottom">Support</div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="right-col">
+        <section class="control-panel glass">
+          <div class="panel-head"><div><h3>Real Data Control</h3><p>Twelve Data connector + Quotex pair mirror</p></div></div>
+          <div class="warning-card red-soft">
+            <strong>Quotex Official API Required</strong>
+            <p>Exact Quotex account/OTC feed is locked unless an official authorized API is provided. This app does not use scraping, browser automation, or auto-clicking.</p>
+          </div>
+          <div class="warning-card amber-soft">
+            <strong>OTC Mirror Warning</strong>
+            <p>OTC Mirror uses standard market data. Quotex OTC price may differ. Demo-test before real use.</p>
+          </div>
+
+          <label>Data Source
+            <select id="dataSource">
+              <option value="mock">Mock Demo Data</option>
+              <option value="twelve" selected>Real Market Data - Twelve Data</option>
+              <option value="quotex_locked">Quotex Official API Required - Locked</option>
+            </select>
+          </label>
+          <label>Twelve Data API Key <span class="hint-inline">Vercel uses private TWELVEDATA_API_KEY env</span>
+            <input id="apiKey" type="password" placeholder="Vercel: set TWELVEDATA_API_KEY env; local only: use BAT" />
+          </label>
+          <div class="two-col">
+            <label>Selected Pair
+              <select id="pairSelect"></select>
+            </label>
+            <label>Custom Symbol Override
+              <input id="customSymbol" placeholder="Example: EUR/USD, XAU/USD, BTC/USD" />
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Expiry
+              <select id="expirySelect"></select>
+            </label>
+            <label>Signal Timing / Future Candle
+              <select id="timingSelect"></select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Minimum Confidence
+              <select id="thresholdSelect"></select>
+            </label>
+            <label>Auto Scan Interval
+              <select id="scanIntervalSelect"></select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Scanner Batch Size
+              <select id="batchSizeSelect">
+                <option value="1" selected>1 request at a time</option>
+                <option value="2">2 requests per batch</option>
+                <option value="3">3 requests per batch</option>
+              </select>
+            </label>
+            <label>Delay Between Requests
+              <select id="requestDelaySelect">
+                <option value="550">550 ms - advanced only</option>
+                <option value="1200">1200 ms - advanced only</option>
+                <option value="8000" selected>8000 ms - free safe</option>
+                <option value="10000">10000 ms - extra safe</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="safe-mode-panel" id="safeModeStatus">
+            <div class="safe-mode-head">
+              <strong>Free Plan Safe Mode</strong>
+              <span id="safeModeStatusText">ON · protects Twelve Data credits</span>
+            </div>
+            <div class="two-col">
+              <label>Safe Mode
+                <select id="freePlanModeSelect">
+                  <option value="safe8" selected>ON - max 8 API calls/min</option>
+                  <option value="off">OFF - advanced/full scan</option>
+                </select>
+              </label>
+              <label>Scan Universe
+                <select id="scanUniverseSelect">
+                  <option value="priority" selected>Safe Priority 8 pairs</option>
+                  <option value="supported">Supported Forex/Metal/Crypto only</option>
+                  <option value="all">All configured pairs</option>
+                </select>
+              </label>
+            </div>
+            <div class="two-col">
+              <label>Max API Calls / Minute
+                <select id="maxApiCallsSelect">
+                  <option value="4">4/min ultra safe</option>
+                  <option value="6">6/min safe</option>
+                  <option value="8" selected>8/min Basic plan</option>
+                </select>
+              </label>
+              <label>Rate Limit Status
+                <strong class="status-readout" id="safeRateLimitText">Protected</strong>
+              </label>
+            </div>
+            <div class="safe-mode-metrics">
+              <span>Unsupported filtered: <b id="safeUnsupportedCount">0</b></span>
+              <span>Failed-pair cooldown: <b id="safeCooldownCount">0</b></span>
+              <span>Auto-pause on limit: <b>ON</b></span>
+            </div>
+            <p class="small">Recommended for your Basic 8 plan: Safe Priority 8 pairs, 8/min, 8000–10000 ms delay, Auto Scan 5 min.</p>
+          </div>
+          <div class="control-buttons">
+            <button class="btn green" id="startSessionBtn">Start Session</button>
+            <button class="btn amber" id="pauseSessionBtn">Pause Session</button>
+            <button class="btn" id="testDataBtn">Test Data</button>
+            <button class="btn gray" id="saveKeyBtn">Save Key</button>
+            <button class="btn red" id="clearKeyBtn">Clear Key</button>
+          </div>
+          <p class="small" id="keyStatus">Checking saved key status...</p>
+        </section>
+
+        <section class="challenge-panel glass">
+          <div class="panel-head"><div><h3>12-Trade Challenge</h3><p id="sessionQuality">WARMING UP</p></div></div>
+          <div class="challenge-progress"><div id="challengeFill"></div></div>
+          <div class="challenge-line"><strong id="challengeStep">Trade 1 of 12</strong><span id="riskStatus">Risk Guard Active</span></div>
+          <div class="metric-grid small-grid">
+            <div class="metric"><span>Wins</span><strong class="green" id="wins">0</strong></div>
+            <div class="metric"><span>Losses</span><strong class="red" id="losses">0</strong></div>
+            <div class="metric"><span>Skipped</span><strong class="amber" id="skipped">0</strong></div>
+            <div class="metric"><span>Win Rate</span><strong class="cyan" id="winRate">—</strong></div>
+            <div class="metric"><span>Current Streak</span><strong id="streak">0</strong></div>
+            <div class="metric"><span>Session</span><strong id="sessionState">Paused</strong></div>
+          </div>
+          <div class="control-buttons">
+            <button class="btn green" id="markWinBtn">Mark WIN</button>
+            <button class="btn red" id="markLossBtn">Mark LOSS</button>
+            <button class="btn amber" id="markSkippedBtn">Mark SKIPPED</button>
+            <button class="btn gray" id="undoBtn">Undo Last</button>
+          </div>
+          <ul class="rules">
+            <li>Stop after 2 continuous losses.</li>
+            <li>Stop after 3 total losses.</li>
+            <li>No martingale / no recovery doubling.</li>
+            <li>Manual confirmation only.</li>
+          </ul>
+        </section>
+
+        <section class="risk-panel glass" id="riskPanel">
+          <div class="panel-head"><div><h3>Risk Guard</h3><p id="riskPanelStatus">Active</p></div></div>
+          <p id="riskText">Risk Guard active. No forced entry. No auto trade.</p>
+          <div class="metric-grid small-grid">
+            <div class="metric"><span>Scanner</span><strong id="scannerState">Off</strong></div>
+            <div class="metric"><span>Loss Streak</span><strong id="lossStreak">0</strong></div>
+            <div class="metric"><span>Total Signals</span><strong id="totalSignals">0</strong></div>
+            <div class="metric"><span>Pending Trade</span><strong id="pendingTrade">No</strong></div>
+          </div>
+        </section>
+
+        <section class="journal-panel glass">
+          <div class="panel-head"><div><h3>Trade Journal</h3><p id="journalCount">0 records</p></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Time</th><th>Pair</th><th>Signal</th><th>Expiry</th><th>Timing</th><th>Conf.</th><th>Result</th><th>Reason</th><th>Notes</th></tr></thead>
+              <tbody id="journalBody"><tr><td colspan="10" class="muted">No journal records yet.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer glass">
+      QUPOTEX AI Signal Generator Pro is a manual signal assistant. It does not execute trades, does not connect to Quotex trading account, and does not guarantee profit. OTC mirror signals may differ from Quotex OTC prices. Use demo first. Trade at your own risk.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

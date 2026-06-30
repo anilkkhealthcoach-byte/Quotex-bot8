@@ -1,0 +1,5 @@
+1. ZIP extract karo.
+2. Vercel me New Project banao.
+3. Poora extracted folder upload karo, sirf public folder nahi.
+4. Environment Variable add karo: TWELVEDATA_API_KEY = apni key.
+5. Deploy/Redeploy karo.

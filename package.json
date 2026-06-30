@@ -1,0 +1,15 @@
+{
+  "name": "qupotex-zero-error-vercel-ready",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QUPOTEX AI Signal Generator Pro - zero-error Vercel upload ready.",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node local-server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
